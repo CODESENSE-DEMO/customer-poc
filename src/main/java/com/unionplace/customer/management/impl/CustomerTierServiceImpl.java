@@ -1,7 +1,6 @@
 package com.unionplace.customer.management.impl;
 
 import com.unionplace.customer.management.spec.Customer;
-import com.unionplace.customer.management.spec.CustomerNotFoundException;
 import com.unionplace.customer.management.spec.CustomerRepository;
 import com.unionplace.customer.management.spec.CustomerResponse;
 import com.unionplace.customer.management.spec.CustomerTier;
@@ -27,8 +26,7 @@ public class CustomerTierServiceImpl implements CustomerTierService {
     @Override
     @Transactional
     public CustomerResponse changeTier(Long customerId, TierUpdateRequest request) {
-        Customer customer = customerRepository.findById(customerId)
-                .orElseThrow(() -> new CustomerNotFoundException("고객을 찾을 수 없습니다. id=" + customerId));
+        Customer customer = customerRepository.findById(customerId).orElse(null);
 
         CustomerTier previousTier = customer.getTier();
         customer.changeTier(request.getTier());
