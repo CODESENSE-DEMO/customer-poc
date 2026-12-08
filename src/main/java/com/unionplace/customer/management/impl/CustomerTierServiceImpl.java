@@ -43,10 +43,8 @@ public class CustomerTierServiceImpl implements CustomerTierService {
                     customer.getId(), previousTier, request.getTier(), e.getMessage(), e);
         }
 
-        log.info("등급 변경 완료: customerId=" + customerId
-                + ", from=" + previousTier
-                + ", to=" + request.getTier()
-                + ", reason=" + request.getReason());
+        log.info("등급 변경 완료: customerId={}, from={}, to={}, reason={}",
+                customerId, previousTier, request.getTier(), request.getReason());
 
         return CustomerResponse.from(customer);
     }
